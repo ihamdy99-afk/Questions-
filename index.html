@@ -5,34 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiz</title>
 <style>
-:root{--ink:#3b2a20;--mut:#8a7360;--ac:#7b5233;--ac2:#b98556;--tan:#d2b08a;--line:#e3d3c0;--card:#fffdfa;--ok:#2f7d4f;--bad:#b3402f;color-scheme:light}
+:root{--ink:#1b3350;--mut:#5f7b99;--ac:#2a73b8;--ac2:#6fb1e8;--tan:#bcdcf5;--line:#d3e6f7;--card:#ffffff;--ok:#2f7d4f;--bad:#b3402f;color-scheme:light}
 *{box-sizing:border-box}
 html{min-height:100%}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55;display:flex;align-items:center;justify-content:center;padding:20px;
-background:linear-gradient(180deg,#ffffff 0%,#f4ebe0 50%,#d9bf9f 100%) fixed}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;max-width:560px;width:100%;padding:28px 22px;text-align:center;box-shadow:0 10px 30px rgba(91,60,36,.12)}
+background:linear-gradient(180deg,#ffffff 0%,#e6f3fd 55%,#bddcf5 100%) fixed}
+.card{background:var(--card);border:3px solid #cfe5f8;border-radius:22px;max-width:560px;width:100%;padding:28px 22px;text-align:center;box-shadow:0 14px 40px rgba(30,80,140,.22)}
 h1{font-size:2rem;font-weight:800;margin:6px 0;color:var(--ac);letter-spacing:.5px}
 p{color:var(--mut);margin:6px 0 16px}
 button{font-family:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;border:0;border-radius:14px;padding:14px 18px;width:100%;color:var(--ink)}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
 .main{background:var(--ac);color:#fff}
-.main:hover{background:#6a4529}
+.main:hover{background:#1f5f9c}
 .ghost{background:transparent;border:2px solid var(--line);margin-top:10px}
 .opt{display:block;background:#fff;border:2px solid var(--line);margin:10px 0;text-align:left;border-radius:14px;padding:13px 16px;font-weight:600}
 button.opt:hover{border-color:var(--ac2)}
 .opt.ok{border-color:var(--ok)}
 .q{font-size:1.25rem;font-weight:700;line-height:1.5;margin:6px 0 12px}
 .meta{color:var(--mut);font-size:.9rem;margin:0 0 8px}
-.topic{display:inline-block;background:#f1e4d3;color:var(--ac);border-radius:20px;padding:2px 12px;font-size:.85rem;font-weight:700;margin-bottom:6px}
+.topic{display:inline-block;background:#e3f1fd;color:var(--ac);border-radius:20px;padding:2px 12px;font-size:.85rem;font-weight:700;margin-bottom:6px}
 .err{color:var(--bad);font-size:.95rem;min-height:1.4em}
 .score{font-size:3.4rem;font-weight:800;color:var(--ac)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:150px;overflow:auto;margin:8px 0}
-.chip{background:#f4e8da;border:1px solid var(--tan);border-radius:20px;padding:3px 12px;font-size:.9rem}
+.chip{background:#e8f3fd;border:1px solid var(--tan);border-radius:20px;padding:3px 12px;font-size:.9rem}
 .chip.good{background:#e6f2ea;border-color:var(--ok)}
 .pod{display:flex;gap:8px;align-items:flex-end;justify-content:center;margin:14px 0}
 .pod div{flex:1;border-radius:12px 12px 0 0;padding:10px 4px;background:var(--tan);font-weight:700;word-break:break-word}
 .pod .r1{background:var(--ac);color:#fff;height:150px}
-.pod .r2{background:var(--ac2);color:#fff;height:115px}
+.pod .r2{background:var(--ac2);color:#0f2a47;height:115px}
 .pod .r3{height:90px}
 .pod small{display:block;font-weight:400;font-size:.8rem}
 .list{max-height:220px;overflow:auto;text-align:left;border-top:2px solid var(--line);margin-top:8px}
@@ -50,6 +50,14 @@ details.set{margin-top:18px;border-top:2px solid var(--line);padding-top:10px;te
 details.set summary{cursor:pointer;font-weight:700;color:var(--ac)}
 .hint{font-size:.85rem;margin:6px 0}
 a.x{text-decoration:none;color:var(--bad);font-weight:700}
+textarea{font-family:inherit;font-size:1rem;width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);margin-bottom:8px;resize:vertical}
+.qe{border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;text-align:left}
+.qe input[type=text],.qe input:not([type]){text-align:left}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.oe{display:flex;gap:8px;align-items:center;margin:6px 0}
+.oe input:not([type=radio]){margin:0;text-align:left}
+.oe span{font-weight:700;color:var(--ac)}
+input[type=radio]{width:auto;margin:0;accent-color:var(--ac)}
 </style>
 </head>
 <body>
@@ -65,7 +73,7 @@ const FIREBASE_CONFIG={
   appId:"1:492882535543:web:3a98d69d70999560145272"
 };
 const HOST_PIN="1234";
-const Q=[
+const DEFAULT_Q=[
  {topic:"",q:"What does STO (Safe Torque Off) do in a Control Techniques VFD?",
   o:["Stops the motor by applying DC braking","Prevents the drive from generating torque-producing power","Reduces the motor's operating frequency","Protects the motor against overload only"],a:1},
  {topic:"Energy efficiency – Pump application",q:"A centrifugal pump operates at 80% of its rated speed. According to the affinity laws, approximately what percentage of its full-speed power will it require, assuming similar operating conditions?",
@@ -73,12 +81,12 @@ const Q=[
  {topic:"",q:"A VFD trips on overcurrent during acceleration of a heavily loaded conveyor. Which action is the most appropriate first step?",
   o:["Immediately increase the motor rated current","Investigate mechanical load, acceleration time, current limit and motor/drive sizing","Disable overcurrent protection","Increase the motor's rated frequency"],a:1}
 ];
-
+let Q=DEFAULT_Q;
 const app=document.getElementById('app');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const L='ABCD';
-let db,uid,isHost=false,preview=false,joined=false,scanning=false,setOpen=false,
+let db,uid,isHost=false,preview=false,editing=false,draft=[],joined=false,scanning=false,setOpen=false,
  state={phase:'lobby',q:0,t:0,open:true},players=[],kicked={},myAns={},myName=ls.get('pname')||'',qKey='',qStart=0,wrote=false,loginErr='';
 
 const stat=p=>{let c=0,ms=0;for(const [k,a] of Object.entries(p.answers||{})){const q=Q[+k.slice(1)];if(q&&a.c===q.a){c++;ms+=a.ms;}}return{c,ms};};
@@ -93,6 +101,8 @@ const qHead=q=>`${q.topic?`<span class="topic">${esc(q.topic)}</span>`:''}<h2 cl
 
 function render(){
  if(scanning) return;
+ if(isHost&&editing&&!preview) return;
+ if(state.phase!=='lobby'&&!Q[state.q]){app.innerHTML='<p>Loading...</p>';return;}
  if(isHost&&!preview) return renderHost();
  if(kicked[uid]&&!isHost){app.innerHTML='<h1>Removed</h1><p>The host removed you from the game.</p>';return;}
  if(!joined) return renderLogin();
@@ -111,7 +121,7 @@ function render(){
   }
  }else if(state.phase==='reveal'){
   const a=myAns[k],ok=a&&a.c===q.a;
-  app.innerHTML=`<h1 style="color:var(--${ok?'ok':'bad'})">${ok?'Correct!':a?'Wrong answer':'No answer'}</h1><p>Correct answer: <b>${L[q.a]}. ${esc(q.o[q.a])}</b></p><p>Your rank now: <b>${myRank||'-'}</b> of ${r.length}</p>`;
+  app.innerHTML=`<h1 style="color:var(--${ok?'ok':'bad'})">${ok?'Correct!':a?'Wrong answer':'No answer'}</h1><p>Correct answer: <b>${L[q.a]}. ${esc(q.o[q.a])}</b></p>`;
  }else{
   const me=r[meIdx];
   app.innerHTML=`<p>Your final rank</p><div class="score">${myRank||'-'}</div><p>of ${r.length} players${me?` · you got ${me.c}/${Q.length} correct`:''}</p>${podium(r)}`;
@@ -123,22 +133,22 @@ function renderHost(){
  let h=`<p class="meta">Host screen · ${n} player${n===1?'':'s'}</p>`;
  if(ph==='lobby') h+=`<h1>Quiz</h1><p>Entry: <b>${state.open===false?'Closed':'Open'}</b> · Players: <b>${n}</b></p><div class="chips">${players.map(p=>`<span class="chip">${esc(p.name)} <a class="x" href="#" data-k="${esc(p.id)}" title="Remove player">✕</a></span>`).join('')}</div><button class="main" id="go">Start question 1</button><button class="ghost" id="tg">${state.open===false?'Open entry':'Close entry'}</button><button class="ghost" id="pv">Preview player screen</button>`;
  if(ph==='question') h+=`<p class="meta">Question ${state.q+1} of ${Q.length}</p>${qHead(q)}${q.o.map((t,i)=>`<div class="opt">${L[i]}. ${esc(t)}</div>`).join('')}<p><b>${answeredNow().length}</b> of ${n} answered</p><button class="main" id="go">Show answer</button>`;
- if(ph==='reveal'){const c=correctNow();h+=`<p class="meta">Question ${state.q+1} of ${Q.length}</p>${qHead(q)}<p>Correct answer: <b style="color:var(--ok)">${L[q.a]}. ${esc(q.o[q.a])}</b></p><p><b>${c.length}</b> of ${n} answered correctly</p><div class="chips">${c.map(p=>`<span class="chip good">${esc(p.name)}</span>`).join('')}</div><p class="meta">Top 3 so far</p>${podium(r)}${fullList(r)}<button class="main" id="go">${last?'Show final results':'Next question'}</button>`;}
- if(ph==='final'){const perfect=r.filter(p=>p.c===Q.length);h+=`<h1>Winners</h1>${podium(r)}${perfect.length?`<p class="meta">All ${Q.length} answers correct</p><div class="chips">${perfect.map(p=>`<span class="chip good">${esc(p.name)}</span>`).join('')}</div>`:''}${fullList(r)}<button class="ghost" id="go">Play again</button>`;}
- h+=`<details class="set" id="set" ${setOpen?'open':''}><summary>Host settings</summary><p class="hint">Use these if something went wrong.</p>${ph!=='lobby'?'<button class="ghost" id="rq">Replay this question</button>':''}<button class="ghost" id="rg">Restart game (keep players)</button></details>`;
+ if(ph==='reveal'){const c=correctNow();h+=`<p class="meta">Question ${state.q+1} of ${Q.length}</p>${qHead(q)}<p>Correct answer: <b style="color:var(--ok)">${L[q.a]}. ${esc(q.o[q.a])}</b></p><p><b>${c.length}</b> of ${n} answered correctly</p><button class="main" id="go">${last?'Show final results':'Next question'}</button>`;}
+ if(ph==='final'){const perfect=r.filter(p=>p.c===Q.length);h+=`<h1>Final results</h1>${perfect.length?`<p class="meta">Answered all ${Q.length} questions correctly</p><div class="chips">${perfect.map(p=>`<span class="chip good">${esc(p.name)}</span>`).join('')}</div>`:`<p class="meta">Nobody answered all ${Q.length} questions correctly</p>`}<p class="meta">1st, 2nd and 3rd place</p>${podium(r)}${fullList(r)}<button class="ghost" id="go">Play again</button>`;}
+ h+=`<details class="set" id="set" ${setOpen?'open':''}><summary>Host settings</summary><p class="hint">Use these if something went wrong.</p>${ph!=='lobby'?'<button class="ghost" id="rq">Replay this question</button>':''}<button class="ghost" id="eq">Edit questions</button><button class="ghost" id="rg">Restart game (keep players)</button></details>`;
  app.innerHTML=h;
  const st=document.getElementById('set');st.ontoggle=()=>{setOpen=st.open;};
  const $=id=>document.getElementById(id);
+ $('eq').onclick=()=>{draft=JSON.parse(JSON.stringify(Q)).map(x=>({topic:x.topic||'',q:x.q,o:x.o,a:x.a}));editing=true;renderEditor();};
  if($('pv'))$('pv').onclick=()=>{preview=true;joined=false;render();};
  if($('tg'))$('tg').onclick=()=>db.ref('game/state/open').set(state.open===false);
  app.querySelectorAll('[data-k]').forEach(a=>a.onclick=e=>{e.preventDefault();const id=a.dataset.k;db.ref('kicked/'+id).set(true);db.ref('players/'+id).remove();});
- const restart=async()=>{await Promise.all(players.map(p=>db.ref('players/'+p.id+'/answers').remove()));await db.ref('kicked').remove();await db.ref('game/state').set({phase:'lobby',q:0,t:Date.now(),open:true});};
  if($('go'))$('go').onclick=async()=>{
   const set=(phase,q)=>db.ref('game/state').set({phase,q,t:Date.now(),open:phase==='lobby'});
   if(ph==='lobby') await set('question',0);
   else if(ph==='question') await set('reveal',state.q);
   else if(ph==='reveal') await (last?set('final',state.q):set('question',state.q+1));
-  else await restart();
+  else await restartGame();
  };
  if($('rq'))$('rq').onclick=async()=>{
   if(!confirm('Replay question '+(state.q+1)+'? Everyone\'s answers to this question will be cleared.'))return;
@@ -147,7 +157,34 @@ function renderHost(){
  };
  $('rg').onclick=async()=>{
   if(!confirm('Restart the whole game? All answers will be cleared. Players stay connected.'))return;
-  await restart();
+  await restartGame();
+ };
+}
+
+const validQs=a=>Array.isArray(a)&&a.length>0&&a.every(x=>x&&typeof x.q==='string'&&Array.isArray(x.o)&&x.o.length===4&&x.o.every(t=>typeof t==='string')&&Number.isInteger(x.a)&&x.a>=0&&x.a<4);
+async function restartGame(){
+ await Promise.all(players.map(p=>db.ref('players/'+p.id+'/answers').remove()));
+ await db.ref('kicked').remove();
+ await db.ref('game/state').set({phase:'lobby',q:0,t:Date.now(),open:true});
+}
+function closeEditor(){editing=false;app.oninput=app.onchange=app.onclick=null;}
+function renderEditor(){
+ const d=draft;
+ app.innerHTML=`<h1>Edit questions</h1><p>Change the questions and answers. Saving restarts the game.</p>`+d.map((x,i)=>`<div class="qe"><div class="qh"><b>Question ${i+1}</b>${d.length>1?`<a class="x" href="#" data-del="${i}">Remove</a>`:''}</div><input data-f="topic" data-i="${i}" placeholder="Topic (optional)" value="${esc(x.topic)}"><textarea data-f="q" data-i="${i}" rows="3" placeholder="Question text">${esc(x.q)}</textarea>${x.o.map((t,j)=>`<label class="oe"><input type="radio" name="c${i}" data-f="a" data-i="${i}" data-j="${j}" ${x.a===j?'checked':''}><span>${L[j]}</span><input data-f="o" data-i="${i}" data-j="${j}" placeholder="Answer ${L[j]}" value="${esc(t)}"></label>`).join('')}<p class="hint">Select the circle next to the correct answer.</p></div>`).join('')+`${d.length<20?'<button class="ghost" id="aq">+ Add question</button>':''}<div class="err" id="eerr" role="alert"></div><button class="main" id="sq">Save &amp; restart game</button><button class="ghost" id="cq">Cancel</button><button class="ghost" id="dq">Load the default questions</button>`;
+ app.oninput=app.onchange=e=>{const t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;const i=+t.dataset.i;
+  if(f==='o')draft[i].o[+t.dataset.j]=t.value;else if(f==='a'){if(t.checked)draft[i].a=+t.dataset.j;}else draft[i][f]=t.value;};
+ app.onclick=e=>{const a=e.target.closest&&e.target.closest('[data-del]');if(a){e.preventDefault();draft.splice(+a.dataset.del,1);renderEditor();}};
+ const $=id=>document.getElementById(id);
+ if($('aq'))$('aq').onclick=()=>{draft.push({topic:'',q:'',o:['','','',''],a:0});renderEditor();window.scrollTo(0,document.body.scrollHeight);};
+ $('cq').onclick=()=>{closeEditor();render();};
+ $('dq').onclick=()=>{draft=JSON.parse(JSON.stringify(DEFAULT_Q)).map(x=>({topic:x.topic||'',q:x.q,o:x.o,a:x.a}));renderEditor();};
+ $('sq').onclick=async()=>{
+  for(let i=0;i<draft.length;i++){const x=draft[i];if(!x.q.trim()||x.o.some(t=>!t.trim())){$('eerr').textContent='Question '+(i+1)+': fill in the question and all 4 answers.';return;}}
+  if(!confirm('Save these questions and restart the game? All current answers will be cleared.'))return;
+  const clean=draft.map(x=>({topic:x.topic.trim(),q:x.q.trim(),o:x.o.map(t=>t.trim()),a:x.a}));
+  await db.ref('game/questionsJson').set(JSON.stringify(clean));
+  await restartGame();
+  closeEditor();render();
  };
 }
 
@@ -185,6 +222,7 @@ function hostLogin(){
 function begin(){
  db.ref('game/state').on('value',s=>{state=Object.assign({phase:'lobby',q:0,t:0,open:true},s.val()||{});render();});
  db.ref('players').on('value',s=>{const v=s.val()||{};players=Object.entries(v).map(([id,d])=>({id,name:d.name,answers:d.answers||{}}));const me=players.find(p=>p.id===uid);if(me)myAns=me.answers;render();});
+ db.ref('game/questionsJson').on('value',s=>{const v=s.val();let a=null;if(v){try{a=JSON.parse(v);}catch(e){a=null;}}Q=validQs(a)?a:DEFAULT_Q;render();});
  db.ref('kicked').on('value',s=>{kicked=s.val()||{};render();});
  render();
 }
